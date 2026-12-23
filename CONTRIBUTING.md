@@ -16,7 +16,7 @@ project, so clarity beats cleverness every time.
 <td>
 
 ```bash
-ruff check . && ruff format --check .
+ruff check . && ruff format --check . && mypy
 python -m pytest
 ```
 
@@ -24,7 +24,7 @@ python -m pytest
 <td>
 
 ```powershell
-ruff check . ; ruff format --check .
+ruff check . ; ruff format --check . ; mypy
 python -m pytest
 ```
 

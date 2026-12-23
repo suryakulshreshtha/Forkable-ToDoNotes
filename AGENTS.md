@@ -8,7 +8,7 @@ same policy we would give a new teammate.
 | Task | Conditions |
 |---|---|
 | **Address reviews** | Change code or docs to answer a review comment. Reply on the thread with what changed. |
-| **Fix CI failures** | Make `ruff check .`, `ruff format --check .` and `pytest` pass. Never delete or skip a test to get green — fix the cause or explain why the test is wrong. |
+| **Fix CI failures** | Make `ruff check .`, `ruff format --check .`, `mypy` and `pytest` pass. Never delete or skip a test to get green — fix the cause or explain why the test is wrong. |
 | **Resolve conflicts** | Rebase or merge `main` into the branch and resolve conflicts, keeping both sides' intent. Re-run the full test suite afterwards. |
 
 ## ⛔ Not allowed

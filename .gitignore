@@ -8,7 +8,11 @@ venv/
 # --- Tools ----------------------------------------------------------------
 .pytest_cache/
 .ruff_cache/
-test-results/          # Playwright traces/screenshots from failed tests
+.coverage
+.coverage.*
+htmlcov/
+# Playwright traces and screenshots from failed tests
+test-results/
 
 # --- Build output (PyInstaller) ---------------------------------------------
 build/
@@ -22,6 +26,10 @@ dist/
 *.db-shm
 
 # --- Operating systems ---------------------------------------------------------
-.DS_Store              # macOS Finder
-Thumbs.db              # Windows Explorer
+# Git has no inline comments: a # after a pattern becomes part of the pattern,
+# so each comment sits on its own line.
+# macOS Finder
+.DS_Store
+# Windows Explorer
+Thumbs.db
 desktop.ini

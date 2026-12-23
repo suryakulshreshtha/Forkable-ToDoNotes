@@ -51,6 +51,13 @@ exclude = ["*.md"]
 # E/F: errors · I: import order · UP: modern syntax · B: likely bugs
 select = ["E", "F", "I", "UP", "B"]
 
+# --------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.10"
+files = ["src"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+
 # --------------------------------------------------------------- pytest
 [tool.pytest]
 minversion = "9.0"
@@ -63,3 +70,14 @@ markers = [
     "search: tests about finding notes",
     "offline: tests that prove nothing leaves 127.0.0.1",
 ]
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+# 93.9% from the unit tests alone when coverage was first measured (Linux, Python
+# 3.12). The floor sits about two points below that, because __main__.py takes
+# different branches on Windows and macOS. Raise it as tests are added; never
+# lower it to turn a red build green.
+fail_under = 92
+show_missing = true

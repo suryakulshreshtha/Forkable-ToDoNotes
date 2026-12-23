@@ -1,8 +1,8 @@
 # Everything needed to develop, test and package the app.
--r requirements.txt
+-r requirements-lint.txt   # the app, plus ruff and mypy
 
 pytest==9.2.0           # test runner
-ruff==0.17.3            # linter + formatter
+pytest-cov==7.1.0       # coverage for the unit tests (floor in pyproject.toml)
 playwright==1.64.1          # browser automation library (Microsoft)
 pytest-playwright==0.10.0   # pytest fixtures for it (then run: python -m playwright install chromium)
 pyinstaller==6.22.3     # builds the double-clickable app for Releases

@@ -215,6 +215,7 @@ class NoteRepository:
                 (title, body, int(pinned), now, now),
             )
             note_id = cursor.lastrowid
+        assert note_id is not None  # SQLite always sets lastrowid after an INSERT
         note = self.get_note(note_id)
         assert note is not None
         return note
@@ -314,6 +315,7 @@ class NoteRepository:
             )
             self._touch(conn, note_id)
             item_id = cursor.lastrowid
+        assert item_id is not None  # SQLite always sets lastrowid after an INSERT
         return self.get_item(item_id)
 
     def get_item(self, item_id: int) -> ChecklistItem | None:

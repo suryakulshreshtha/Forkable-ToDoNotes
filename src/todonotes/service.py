@@ -6,6 +6,8 @@ never writes SQL, so every rule here can be unit-tested in milliseconds.
 
 from __future__ import annotations
 
+import builtins
+
 from todonotes import APP_NAME, __version__
 from todonotes.models import ChecklistItem, Note, SearchHit
 from todonotes.storage import NoteRepository, utc_now
@@ -111,7 +113,8 @@ class NoteService:
         return note_id
 
     # --------------------------------------------------------------- search
-    def search(self, query: str) -> list[SearchHit]:
+    # builtins.list: inside this class, plain `list` is the list() method above.
+    def search(self, query: str) -> builtins.list[SearchHit]:
         query = " ".join(query.split())[:MAX_QUERY]
         return self.repo.search(query) if query else []
 

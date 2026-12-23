@@ -1,0 +1,7 @@
+# What CI's lint job installs: the app's own dependencies (mypy reads them) plus the
+# checkers. requirements-dev.txt includes this file, so a full dev install has them too.
+-r requirements.txt
+
+ruff==0.17.3                     # linter + formatter
+mypy==2.5.0                      # type checker (settings in pyproject.toml)
+types-waitress==3.0.1.20261202   # type information for waitress, which ships none
